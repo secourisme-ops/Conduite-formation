@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B1E3D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Conduite Secourisme" />
+  <title>Conduite de formation secourisme</title>
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="./logo_conduite_MES_sec.png" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="./logo_conduite_MES_sec.png" />
+  <link id="dynamic-manifest" rel="manifest" />
+  <style>
+    :root {
+      --bg-app: #090D16;
+      --bg-surface: #111827;
+      --bg-card: #161F30;
+      --bg-card-hover: #1D283D;
+      --bg-input: #0D1320;
+      --border: #26334D;
+      --border-light: #334366;
+      --navy: #0B1E3D;
+      --navy-accent: #1E3A8A;
+      --blue: #3B82F6;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --gold: #EAB308;
+      --gold-soft: rgba(234, 179, 8, 0.16);
+      --red: #EF4444;
+      --red-dark: #DC2626;
+      --green: #22C55E;
+      --amber: #F59E0B;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg-app); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 15px; line-height: 1.45; min-height: 100vh;
+    }
+    .app-header {
+      position: relative; z-index: 40;
+      background: linear-gradient(135deg, #09172E 0%, #10284E 100%);
+      border-bottom: 1px solid rgba(59, 130, 246, 0.32);
+      padding: 11px 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .header-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .app-emblem { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 11px; }
+    .app-emblem svg, .app-emblem img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--gold); text-transform: uppercase; }
+    .brand-title { font-size: 16.5px; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: #CBD5E1; margin-top: 2px; }
+    .desktop-nav { display: none; background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: 6px 14px; }
+    .desktop-nav-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (min-width: 768px) { .desktop-nav { display: block; } .mobile-nav { display: none !important; } .main-container { padding-bottom: 32px !important; } }
+    .mobile-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: rgba(13, 19, 32, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); gap: 4px;
+    }
+    .nav-btn {
+      position: relative; background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      border-radius: 11px; padding: 8px 4px; font-size: 11.5px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+    }
+    .desktop-nav .nav-btn { flex-direction: row; padding: 10px 12px; font-size: 13.5px; gap: 8px; }
+    .nav-btn.active { background: rgba(30, 58, 138, 0.45); border-color: rgba(59, 130, 246, 0.45); color: #FFFFFF; }
+    .inline-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: var(--green); color: #052e16; }
+    .inline-pill.muted-pill { background: rgba(255,255,255,0.16); color: #fff; }
+    .main-container { max-width: 1040px; margin: 0 auto; padding: 16px 14px 92px; }
+    .page-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .page-title { margin: 0; font-size: 20px; font-weight: 800; }
+    .page-desc { margin: 3px 0 0; color: var(--text-muted); font-size: 13px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--bg-card); color: var(--text); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .btn:hover { background: var(--bg-card-hover); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-primary { background: var(--navy-accent); border-color: #3B82F6; color: #fff; }
+    .btn-success { background: #15803D; border-color: #4ADE80; color: #fff; }
+    .btn-amber { background: #B45309; border-color: #FBBF24; color: #fff; }
+    .btn-danger { background: var(--red-dark); border-color: #F87171; color: #fff; }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-muted); }
+    .course-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+    @media (max-width: 520px) { .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .chip { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-muted); font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .chip.active { background: var(--navy-accent); border-color: var(--blue); color: #fff; }
+    .chip-pill { border-radius: 999px; font-size: 12.5px; padding: 7px 13px; }
+    .sector-pill { padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 800; background: var(--blue-soft); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .chrono-sticky { position: sticky; top: 8px; z-index: 30; background: linear-gradient(135deg, #0D1E3A 0%, #16233B 100%); border: 1px solid rgba(59, 130, 246, 0.45); border-radius: var(--radius); padding: 13px; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.45); }
+    .chrono-display { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 32px; font-weight: 900; color: #FFFFFF; }
+    .chrono-display.running { color: #4ADE80; }
+    .top-chrono-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .top-btn { background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-light); color: #E2E8F0; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .top-btn:hover { border-color: var(--gold); color: var(--gold); }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+    input[type="text"], select, textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border-light); color: var(--text); border-radius: var(--radius-sm); padding: 10px 11px; font-size: 14px; font-family: inherit; margin-bottom: 11px; }
+    textarea { min-height: 76px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(3, 7, 18, 0.78); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-box { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 18px; box-shadow: 0 25px 50px rgba(0,0,0,0.65); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
+    .muted { color: var(--text-muted); font-size: 12.5px; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; background: rgba(148, 163, 184, 0.14); color: #CBD5E1; }
+    .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 95; background: #1E293B; border: 1px solid var(--blue); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.5); pointer-events: none; }
+    .hidden { display: none !important; }
+    .recap-block { background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 9px; }
+    .recap-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold); margin-bottom: 4px; }
+    .recap-text { font-size: 13.5px; color: var(--text); white-space: pre-wrap; line-height: 1.45; }
+    .hist-detail-grid { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    @media (min-width: 640px) { .hist-detail-grid { grid-template-columns: repeat(2, 1fr); } }
+    .chrono-display.target-reached { color: #FBBF24; }
+    .chrono-target-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: rgba(234, 179, 8, 0.14); color: #FDE047; border: 1px solid rgba(234, 179, 8, 0.35); }
+    .chrono-target-pill.reached { background: rgba(245, 158, 11, 0.28); color: #FDE68A; border-color: #F59E0B; }
+    .stamped-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(148, 163, 184, 0.25); }
+    .stamped-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; background: rgba(30, 58, 138, 0.45); border: 1px solid rgba(59, 130, 246, 0.4); color: #E2E8F0; }
+    .stamped-chip button { background: none; border: none; color: #93C5FD; cursor: pointer; font-weight: 800; padding: 0 2px; font-size: 12px; }
+    .stamped-chip button.del-st { color: #FCA5A5; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .ind-group-box { background: rgba(24, 18, 48, 0.55); border: 1.5px solid rgba(168, 85, 247, 0.55); border-radius: 13px; padding: 13px; margin-top: 8px; margin-bottom: 12px; }
+    .ind-group-title { font-size: 15px; font-weight: 800; color: #C084FC; line-height: 1.3; margin: 0 0 4px; }
+    .ind-group-sub { font-size: 12.5px; color: var(--text-muted); margin: 0 0 11px; line-height: 1.35; }
+    .ind-card { background: rgba(13, 19, 34, 0.72); border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 11px; padding: 11px 12px; margin-bottom: 10px; }
+    .ind-card:last-child { margin-bottom: 0; }
+    .ind-name { font-size: 14px; font-weight: 800; color: #C084FC; margin-bottom: 8px; }
+    .ind-lbl-pos { color: #4ADE80 !important; font-size: 12.5px !important; font-weight: 800 !important; margin-bottom: 5px !important; }
+    .ind-lbl-imp { color: #F87171 !important; font-size: 12.5px !important; font-weight: 800 !important; margin-bottom: 5px !important; }
+    .recap-ind-box { background: rgba(24, 18, 48, 0.55); border: 1.5px solid rgba(168, 85, 247, 0.55); border-radius: 12px; padding: 12px; margin-bottom: 9px; }
+    .recap-ind-title { font-size: 14.5px; font-weight: 800; color: #C084FC; margin: 0 0 8px; line-height: 1.3; }
+    .recap-ind-learner { background: rgba(13, 19, 34, 0.72); border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 9px; padding: 9px 11px; margin-bottom: 8px; }
+    .recap-ind-learner:last-child { margin-bottom: 0; }
+    .recap-ind-name { font-size: 13.5px; font-weight: 800; color: #C084FC; margin-bottom: 4px; }
+    @keyframes chronoFlashPulse {
+      0%, 100% { box-shadow: 0 10px 24px rgba(0,0,0,0.45), 0 0 0 0 rgba(251, 191, 36, 0.75); border-color: rgba(251, 191, 36, 0.9); }
+      50% { box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35), 0 0 0 8px rgba(251, 191, 36, 0); border-color: #FDE047; }
+    }
+    .chrono-sticky.alert-flash { animation: chronoFlashPulse 1.1s ease-in-out infinite; }
+    .draft-group-card { background: rgba(13, 19, 34, 0.72); border: 1px solid var(--border-light); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; }
+    .draft-group-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .interval-tag { display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 800; background: rgba(234, 179, 8, 0.16); color: #FDE047; }
+  </style>
+</head>
+<body>
+  <div id="app-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-box" class="toast hidden"></div>
+  <script>
+    (function () {
+      "use strict";
+      var STORAGE_KEY = "conduite_formation_secourisme_v2";
+      var APP_ICON_SVG = "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Ic\u00f4ne Conduite de formation secourisme\"><defs><linearGradient id=\"bgGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#1E3A8A\"/><stop offset=\"100%\" stop-color=\"#0B1E3D\"/></linearGradient></defs><rect x=\"4\" y=\"4\" width=\"112\" height=\"112\" rx=\"28\" fill=\"url(#bgGrad)\" stroke=\"#3B82F6\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"60\" r=\"38\" fill=\"none\" stroke=\"rgba(234,179,8,0.35)\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><path d=\"M51 34 H69 V51 H86 V69 H69 V86 H51 V69 H34 V51 H51 Z\" fill=\"#22C55E\"/><circle cx=\"90\" cy=\"30\" r=\"8\" fill=\"#EAB308\"/></svg>";
+      var APP_LOGO_SRC = "./logo_conduite_MES_sec.png";
+      var COURSE_TYPES = ["PSC", "PSE", "STGN1", "SST"];
+      function defaultState() {
+        return {
+          activeTab: "session",
+          paramFilterCourse: "TOUS",
+          paramSearchQuery: "",
+          session: { courseType: "PSC", teamSize: 1, learners: [], balanceRemainder: true, draftGroups: [], targetAlertMode: "flash" },
+          scenarios: [{"id": "sc1", "title": "Exemple : Arrêt cardio-respiratoire sur voie publique", "course": "PSC", "targetMinutes": 6, "context": "Victime inconsciente qui ne respire pas devant un commerce. Témoin présent et DAE à proximité.", "equipment": "Mannequin RCP adulte, DAE de formation, gants à usage unique, téléphone factice.", "roleplayNotes": "Victime : allongée, ne répond pas et ne respire pas. Témoin : paniqué au début, peut appeler les secours et aller chercher le DAE sur consigne.", "stepIds": ["ks1", "ks2", "ks3", "ks5", "ks6", "ks8"]}, {"id": "sc2", "title": "Exemple : Hémorragie externe avec pose de garrot en binôme", "course": "PSE", "targetMinutes": 8, "context": "Blessure profonde avec saignement artériel actif sur un membre inférieur. Mise en sécurité, compression puis garrot.", "equipment": "Plastron hémorragie, garrot tourniquet, pansement compressif, gants, couverture.", "roleplayNotes": "Victime : consciente, anxieuse, signale une douleur vive et un saignement important. Témoin : à proximité, aide à sécuriser ou alerter.", "stepIds": ["ks1", "ks2", "ks3", "ks4", "ks8"]}],
+          keySteps: [{"id": "ks1", "label": "Sécurisation zone"}, {"id": "ks2", "label": "Bilan conscience / respi"}, {"id": "ks3", "label": "Alerte passée"}, {"id": "ks4", "label": "Garrot / Compression"}, {"id": "ks5", "label": "Début RCP"}, {"id": "ks6", "label": "Pose DAE / Choc"}, {"id": "ks7", "label": "Mise en PLS"}, {"id": "ks8", "label": "Surveillance & couverture"}],
+          activeMesList: [],
+          selectedMesId: null,
+          mesHistory: []
+        };
+      }
+      var state = loadState();
+      function loadState() {
+        var base = defaultState();
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          var merged = Object.assign(base, JSON.parse(raw));
+          if (!merged.session) merged.session = base.session;
+          if (!merged.session.teamSize) merged.session.teamSize = (merged.session.courseType === "PSE" || merged.session.courseType === "STGN1") ? 2 : 1;
+          if (typeof merged.session.balanceRemainder === "undefined") merged.session.balanceRemainder = true;
+          if (!Array.isArray(merged.session.draftGroups)) merged.session.draftGroups = [];
+          if (!merged.session.targetAlertMode) merged.session.targetAlertMode = "flash";
+          if (!merged.paramFilterCourse) merged.paramFilterCourse = "TOUS";
+          if (typeof merged.paramSearchQuery !== "string") merged.paramSearchQuery = "";
+          return merged;
+        } catch (e) { return base; }
+      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+      function uid(p) { return (p || "id") + "_" + Math.random().toString(36).slice(2, 9); }
+      function esc(s) {
+        if (s === null || s === undefined) return "";
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function toast(msg) {
+        var el = document.getElementById("toast-box");
+        if (!el) return;
+        el.textContent = msg; el.classList.remove("hidden");
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.classList.add("hidden"); }, 2500);
+      }
+      function elapsedMs(mes) {
+        var b = mes.elapsedMs || 0;
+        return mes.running && mes.startedAt ? b + (Date.now() - mes.startedAt) : b;
+      }
+      function fmt(ms) {
+        var sec = Math.max(0, Math.floor(ms / 1000));
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+      function getScenarioStepIds(sc) {
+        if (sc && Array.isArray(sc.stepIds) && sc.stepIds.length > 0) return sc.stepIds.slice();
+        return state.keySteps.map(function (k) { return k.id; });
+      }
+      function getFormatLabel(sz) { return sz === 1 ? "Solo (1)" : (sz === 2 ? "Binôme (2)" : "Trinôme (3)"); }
+      function getFormatNameFromSize(sz) { return sz === 1 ? "Solo" : (sz === 2 ? "Binôme" : "Trinôme"); }
+      function getEffectiveAllowedFormats(sc) {
+        var fmtName = getFormatNameFromSize;
+        if (!sc) return [];
+        if (sc.course === "PSC") return ["Solo"];
+        if (Array.isArray(sc.allowedFormats) && sc.allowedFormats.length > 0) {
+          if (sc.course === "PSE" || sc.course === "STGN1") {
+            var filtered = sc.allowedFormats.filter(function (f) { return f === "Binôme" || f === "Trinôme"; });
+            return filtered.length ? filtered : ["Binôme", "Trinôme"];
+          }
+          return sc.allowedFormats.slice();
+        }
+        if (sc.course === "PSE" || sc.course === "STGN1") return ["Binôme", "Trinôme"];
+        return [];
+      }
+      function isScenarioAllowedForSize(sc, sz) {
+        var eff = getEffectiveAllowedFormats(sc);
+        if (!eff || eff.length === 0) return true;
+        return eff.indexOf(getFormatNameFromSize(sz)) !== -1;
+      }
+      function getVictimNotes(obj) {
+        if (!obj) return "";
+        if (typeof obj.victimNotes === "string" && obj.victimNotes.trim()) return obj.victimNotes.trim();
+        if (typeof obj.scenarioVictimNotes === "string" && obj.scenarioVictimNotes.trim()) return obj.scenarioVictimNotes.trim();
+        return "";
+      }
+      function getWitnessNotes(obj) {
+        if (!obj) return "";
+        if (typeof obj.witnessNotes === "string" && obj.witnessNotes.trim()) return obj.witnessNotes.trim();
+        if (typeof obj.scenarioWitnessNotes === "string" && obj.scenarioWitnessNotes.trim()) return obj.scenarioWitnessNotes.trim();
+        return "";
+      }
+      function getCombinedRoleplayDisplay(obj) {
+        var v = getVictimNotes(obj);
+        var w = getWitnessNotes(obj);
+        if (v || w) {
+          var parts = [];
+          if (v) parts.push("Victime : " + v);
+          if (w) parts.push("Témoin : " + w);
+          return parts.join(" • ");
+        }
+        return (obj && (obj.roleplayNotes || obj.scenarioRoleplay)) ? String(obj.roleplayNotes || obj.scenarioRoleplay).trim() : "";
+      }
+      function getStampedTopLabels(actionsText) {
+        var labels = [];
+        var lines = (actionsText || "").split(/\r?\n/);
+        for (var i = 0; i < lines.length; i++) {
+          var m = lines[i].trim().match(/^\[[^\]]+\]\s*(.+)$/);
+          if (m && m[1]) labels.push(m[1].trim());
+        }
+        return labels;
+      }
+      function ensureLearnerNotes(mes) {
+        if (!mes.learnerNotes || typeof mes.learnerNotes !== "object") mes.learnerNotes = {};
+        var list = mes.learners || [];
+        for (var i = 0; i < list.length; i++) {
+          var name = list[i];
+          if (!mes.learnerNotes[name]) mes.learnerNotes[name] = { positives: "", improvements: "" };
+        }
+        return mes.learnerNotes;
+      }
+      function formatLearnerNotesText(learners, notesObj) {
+        if (!Array.isArray(learners) || learners.length <= 1 || !notesObj) return "";
+        var blocks = [];
+        for (var i = 0; i < learners.length; i++) {
+          var nm = learners[i];
+          var n = notesObj[nm] || {};
+          var p = (n.positives || "").trim();
+          var imp = (n.improvements || "").trim();
+          if (p || imp) {
+            var line = "• " + nm + " :";
+            if (p) line += "\n   + Points positifs : " + p;
+            if (imp) line += "\n   - Points à reprendre : " + imp;
+            blocks.push(line);
+          }
+        }
+        return blocks.join("\n");
+      }
+      function getFiliereLabel(mesOrFmt) {
+        if (!mesOrFmt) return "";
+        if (typeof mesOrFmt === "string") {
+          return mesOrFmt.split(" • ")[0].trim();
+        }
+        if (mesOrFmt.format) return String(mesOrFmt.format).split(" • ")[0].trim();
+        return "";
+      }
+      function renderRecapIndividualHtml(learners, notesObj, formatStr) {
+        if (!Array.isArray(learners) || learners.length <= 1) return "";
+        var fil = getFiliereLabel(formatStr);
+        var heading = "Annotations individuelles par apprenant" + (fil ? " (" + esc(fil) + ")" : "");
+        var map = notesObj && typeof notesObj === "object" ? notesObj : {};
+        var itemsHtml = learners.map(function (nm) {
+          var n = map[nm] || {};
+          var p = (n.positives || "").trim();
+          var imp = (n.improvements || "").trim();
+          return '<div class="recap-ind-learner">' +
+            '<div class="recap-ind-name">' + esc(nm) + '</div>' +
+            '<div style="font-size:13px;line-height:1.45;"><strong style="color:#4ADE80;">Points positifs :</strong> ' + (p ? esc(p) : '<span class="muted">—</span>') + '</div>' +
+            '<div style="font-size:13px;line-height:1.45;margin-top:2px;"><strong style="color:#F87171;">Points à reprendre :</strong> ' + (imp ? esc(imp) : '<span class="muted">—</span>') + '</div>' +
+            '</div>';
+        }).join("");
+        return '<div class="recap-ind-box"><div class="recap-ind-title">' + esc(heading) + '</div>' + itemsHtml + '</div>';
+      }
+      function parseStampedLine(line) {
+        var m = String(line || "").trim().match(/^\[(\d{2}):(\d{2})\]\s*(.+)$/);
+        if (!m) return null;
+        var mins = parseInt(m[1], 10) || 0;
+        var secs = parseInt(m[2], 10) || 0;
+        return { ms: (mins * 60 + secs) * 1000, label: m[3].trim(), raw: line.trim() };
+      }
+      function formatDeltaSec(deltaMs) {
+        var s = Math.max(0, Math.round(deltaMs / 1000));
+        var m = Math.floor(s / 60), rem = s % 60;
+        if (m > 0) return "+" + m + "m" + (rem < 10 ? "0" : "") + rem + "s";
+        return "+" + s + "s";
+      }
+      function getTargetAlertMode() {
+        return (state.session && state.session.targetAlertMode) || "flash";
+      }
+      function triggerTargetAlert(mes) {
+        if (!mes || mes._targetAlerted) return;
+        mes._targetAlerted = true;
+        var mode = getTargetAlertMode();
+        if ((mode === "vibrate" || mode === "both") && typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+          try { navigator.vibrate([180, 90, 180]); } catch (e) {}
+        }
+        if (mode === "flash" || mode === "both") {
+          toast("Temps repère atteint (" + (parseInt(mes.targetMinutes, 10) || 0) + " min)");
+        }
+      }
+      function isTargetReached(mes) {
+        var mins = parseInt(mes && mes.targetMinutes, 10) || 0;
+        var reached = mins > 0 && elapsedMs(mes) >= mins * 60000;
+        if (reached && mes && !mes._targetAlerted) {
+          triggerTargetAlert(mes);
+        } else if (!reached && mes && mes._targetAlerted) {
+          mes._targetAlerted = false;
+        }
+        return reached;
+      }
+      function buildBalancedGroups(learners, sz, balanceRemainder) {
+        var list = learners.slice();
+        if (!list.length) return [];
+        var groups = [];
+        for (var g = 0; g < list.length; g += sz) { groups.push(list.slice(g, g + sz)); }
+        if (balanceRemainder && groups.length > 1) {
+          var last = groups[groups.length - 1];
+          if (last.length === 1 && sz === 2) {
+            groups[groups.length - 2].push(last[0]);
+            groups.pop();
+          } else if (last.length === 1 && sz === 3 && groups.length >= 2) {
+            var moved = groups[groups.length - 2].pop();
+            last.unshift(moved);
+          }
+        }
+        return groups;
+      }
+      setInterval(function () {
+        var els = document.querySelectorAll("[data-timer]");
+        for (var i = 0; i < els.length; i++) {
+          var id = els[i].getAttribute("data-timer");
+          var m = state.activeMesList.find(function (x) { return x.id === id; });
+          if (m) {
+            els[i].textContent = fmt(elapsedMs(m));
+            var reached = isTargetReached(m);
+            els[i].classList.toggle("target-reached", reached);
+            var stickyBox = els[i].closest(".chrono-sticky");
+            if (stickyBox) {
+              var alertModeNow = getTargetAlertMode();
+              stickyBox.classList.toggle("alert-flash", reached && (alertModeNow === "flash" || alertModeNow === "both"));
+            }
+            var badge = document.querySelector('[data-target-badge="' + id + '"]');
+            if (badge) {
+              badge.classList.toggle("reached", reached);
+              var mins = parseInt(m.targetMinutes, 10) || 0;
+              badge.textContent = reached ? "Temps repère atteint (" + mins + " min)" : "Repère : " + mins + " min";
+            }
+          }
+        }
+      }, 250);
+      function setupManifest() {
+        try {
+          var fav = document.getElementById("dynamic-favicon");
+          var appIcon = document.getElementById("dynamic-apple-icon");
+          if (fav) fav.href = APP_LOGO_SRC;
+          if (appIcon) appIcon.href = APP_LOGO_SRC;
+          var man = {
+            name: "Conduite de formation secourisme",
+            short_name: "Conduite Secourisme",
+            start_url: "./",
+            display: "standalone",
+            background_color: "#090D16",
+            theme_color: "#0B1E3D",
+            icons: [
+              { src: APP_LOGO_SRC, sizes: "192x192", type: "image/png" },
+              { src: APP_LOGO_SRC, sizes: "512x512", type: "image/png" }
+            ]
+          };
+          var mBlob = new Blob([JSON.stringify(man)], { type: "application/manifest+json" });
+          var mEl = document.getElementById("dynamic-manifest");
+          if (mEl) mEl.href = URL.createObjectURL(mBlob);
+        } catch (e) {}
+      }
+      function render() {
+        var root = document.getElementById("app-root"); if (!root) return;
+        var actCount = state.activeMesList.length, histCount = state.mesHistory.length;
+        var html = '<header class="app-header"><div class="header-inner"><div class="brand"><div class="app-emblem"><img src="./logo_conduite_MES_sec.png" alt="Logo Conduite de formation secourisme" /></div><div><div class="brand-kicker">Aide au formateur • Secourisme</div><div class="brand-title">Conduite de formation secourisme</div><div class="brand-sub">Équipes, mises en situation, Top Chrono & débriefing</div></div></div></div></header>' +
+          '<nav class="desktop-nav"><div class="desktop-nav-inner">' +
+          renderNavBtn("session", "Session & Équipes", "") +
+          renderNavBtn("conduite", "Conduite MES", actCount ? '<span class="inline-pill">' + actCount + '</span>' : "") +
+          renderNavBtn("historique", "Historique", histCount ? '<span class="inline-pill muted-pill">' + histCount + '</span>' : "") +
+          renderNavBtn("parametres", "Paramètres", "") + '</div></nav>' +
+          '<main class="main-container">' + (state.activeTab === "session" ? renderSession() : state.activeTab === "conduite" ? renderConduite() : state.activeTab === "historique" ? renderHistorique() : renderParametres()) + '</main>' +
+          '<nav class="mobile-nav">' +
+          renderNavBtn("session", "Session", "") +
+          renderNavBtn("conduite", "Conduite MES", actCount ? '<span class="inline-pill">' + actCount + '</span>' : "") +
+          renderNavBtn("historique", "Historique", histCount ? '<span class="inline-pill muted-pill">' + histCount + '</span>' : "") +
+          renderNavBtn("parametres", "Paramètres", "") + '</nav>';
+        root.innerHTML = html;
+      }
+      function renderNavBtn(tabId, label, badgeHtml) {
+        return '<button type="button" class="nav-btn' + (state.activeTab === tabId ? " active" : "") + '" data-act="tab" data-val="' + tabId + '"><span>' + label + '</span>' + badgeHtml + '</button>';
+      }
+      function renderSession() {
+        var s = state.session, teamSize = s.teamSize || 1, fmtLabel = getFormatLabel(teamSize);
+        var pool = state.scenarios.filter(function (sc) { return sc.course === s.courseType || sc.course === "TOUS"; });
+        var allScPool = pool.length ? pool : state.scenarios.slice();
+        var draftGroups = Array.isArray(s.draftGroups) ? s.draftGroups : [];
+        var html = '<div class="page-head"><div><h1 class="page-title">Session & Attribution</h1><p class="page-desc">Sélectionnez la filière, ajoutez vos apprenants, ajustez les équipes et lancez les mises en situation.</p></div></div>' +
+          '<div class="card"><h2 style="margin:0 0 10px;font-size:16px;">1. Filière de formation</h2><div class="course-grid">' +
+          COURSE_TYPES.map(function (ct) { return '<button type="button" class="chip' + (s.courseType === ct ? " active" : "") + '" data-act="course" data-val="' + ct + '">' + ct + '</button>'; }).join("") + '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;"><span class="muted" style="margin-right:4px;">Composition :</span>' +
+          '<button type="button" class="chip chip-pill' + (teamSize === 1 ? " active" : "") + '" data-act="team-size" data-val="1">Solo (1)</button>' +
+          '<button type="button" class="chip chip-pill' + (teamSize === 2 ? " active" : "") + '" data-act="team-size" data-val="2">Binôme (2)</button>' +
+          '<button type="button" class="chip chip-pill' + (teamSize === 3 ? " active" : "") + '" data-act="team-size" data-val="3">Trinôme (3)</button></div>' +
+          '<label>Ajouter des apprenants (séparés par virgule ou retour à la ligne)</label>' +
+          '<div style="display:flex;gap:8px;margin-bottom:10px;"><input type="text" id="inp-learners" placeholder="Ex: Camille, Thomas, Léa..." style="margin-bottom:0;" /><button type="button" class="btn btn-primary" data-act="add-learners">Ajouter</button></div>';
+        if (s.learners.length) {
+          html += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">' + s.learners.map(function (n, idx) { return '<span class="tag" style="padding:5px 9px;font-size:12.5px;">' + esc(n) + ' <button type="button" data-act="rem-learner" data-idx="' + idx + '" style="background:none;border:none;color:#FCA5A5;cursor:pointer;font-weight:900;">×</button></span>'; }).join("") + '</div>';
+        } else { html += '<p class="muted" style="margin:0 0 12px;">Aucun apprenant saisi pour le moment.</p>'; }
+        html +=
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" class="btn btn-success" data-act="random-assign">Attribuer aléatoirement en ' + fmtLabel + '</button>' + (s.learners.length ? '<button type="button" class="btn btn-ghost btn-sm" data-act="clear-learners">Vider la liste</button>' : "") + '</div>';
+
+        if (draftGroups.length > 0) {
+          html += '<div style="margin-top:14px;padding-top:13px;border-top:1px solid var(--border);">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+            '<div><h3 style="margin:0;font-size:15px;color:#93C5FD;">Équipes tirées au sort (' + draftGroups.length + ') — Ajustement & Scénario</h3><div class="muted">Permutez un apprenant, changez le format en 1 clic ou assignez un scénario précis avant lancement.</div></div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-success" data-act="launch-all-drafts">Tout lancer en conduite</button><button type="button" class="btn btn-sm btn-ghost" data-act="clear-drafts">Effacer le tirage</button></div>' +
+            '</div>';
+          draftGroups.forEach(function (dg, dIdx) {
+            var curFmt = dg.formatSize || (dg.learners ? dg.learners.length : 1) || 1;
+            var pickedSc = allScPool.find(function (x) { return x.id === dg.scenarioId; }) || allScPool[dIdx % allScPool.length];
+            var pickedScId = pickedSc ? pickedSc.id : "";
+            var otherGroups = draftGroups.filter(function (_, idx2) { return idx2 !== dIdx; });
+            var memberChipsHtml = (dg.learners || []).map(function (memName, mIdx) {
+              var swapOpts = "";
+              for (var g2 = 0; g2 < draftGroups.length; g2++) {
+                if (g2 === dIdx) continue;
+                var oMembers = draftGroups[g2].learners || [];
+                for (var k2 = 0; k2 < oMembers.length; k2++) {
+                  swapOpts += '<option value="' + g2 + ':' + k2 + '">Permuter avec ' + esc(oMembers[k2]) + ' (Atelier #' + (g2 + 1) + ')</option>';
+                }
+              }
+              var moveOpts = otherGroups.length ? draftGroups.map(function (_, g3) {
+                return g3 !== dIdx ? '<option value="' + g3 + '">Déplacer vers Atelier #' + (g3 + 1) + '</option>' : "";
+              }).join("") : "";
+              return '<div style="display:inline-flex;align-items:center;gap:5px;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:4px 7px;margin:2px 4px 2px 0;font-size:12.5px;font-weight:700;">' +
+                '<span>' + esc(memName) + '</span>' +
+                (swapOpts ? '<select data-act="draft-swap-learner" data-gidx="' + dIdx + '" data-midx="' + mIdx + '" style="width:auto;margin:0;padding:2px 6px;font-size:11px;border-radius:6px;"><option value="">⇄ Permuter…</option>' + swapOpts + '</select>' : "") +
+                (moveOpts ? '<select data-act="draft-move-learner" data-gidx="' + dIdx + '" data-midx="' + mIdx + '" style="width:auto;margin:0;padding:2px 6px;font-size:11px;border-radius:6px;"><option value="">→ Déplacer…</option>' + moveOpts + '</select>' : "") +
+                '</div>';
+            }).join("");
+
+            html += '<div class="draft-group-card">' +
+              '<div class="draft-group-head">' +
+              '<div><span class="sector-pill">Atelier #' + (dIdx + 1) + '</span> <strong style="margin-left:4px;">' + esc((dg.learners || []).join(" + ") || "Vide") + '</strong></div>' +
+              '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">' +
+              '<button type="button" class="chip chip-pill' + (curFmt === 1 ? " active" : "") + '" data-act="draft-set-fmt" data-gidx="' + dIdx + '" data-fmt="1" style="padding:3px 9px;font-size:11px;">Solo</button>' +
+              '<button type="button" class="chip chip-pill' + (curFmt === 2 ? " active" : "") + '" data-act="draft-set-fmt" data-gidx="' + dIdx + '" data-fmt="2" style="padding:3px 9px;font-size:11px;">Binôme</button>' +
+              '<button type="button" class="chip chip-pill' + (curFmt === 3 ? " active" : "") + '" data-act="draft-set-fmt" data-gidx="' + dIdx + '" data-fmt="3" style="padding:3px 9px;font-size:11px;">Trinôme</button>' +
+              '<button type="button" class="btn btn-sm btn-primary" data-act="launch-draft-one" data-gidx="' + dIdx + '" style="padding:4px 9px;font-size:11.5px;">Lancer</button>' +
+              '</div></div>' +
+              '<div style="margin-bottom:8px;">' + memberChipsHtml + '</div>' +
+              '<div><label style="margin-bottom:4px;">Scénario assigné à cet atelier</label>' +
+              '<select data-act="draft-set-sc" data-gidx="' + dIdx + '" style="margin-bottom:0;padding:7px 9px;font-size:13px;">' +
+              allScPool.map(function (scOpt) {
+                return '<option value="' + esc(scOpt.id) + '"' + (scOpt.id === pickedScId ? " selected" : "") + '>' + esc(scOpt.title) + ' (' + esc(scOpt.course) + ')</option>';
+              }).join("") +
+              '</select></div></div>';
+          });
+          html += '</div>';
+        }
+
+        html += '</div>' +
+          '<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;"><h2 style="margin:0;font-size:16px;">2. Scénarios disponibles (' + esc(s.courseType) + ')</h2><button type="button" class="btn btn-sm btn-primary" data-act="open-sc-modal">+ Créer un scénario</button></div>';
+        if (pool.length === 0) html += '<p class="muted" style="margin:0;">Aucun scénario enregistré pour <strong>' + esc(s.courseType) + '</strong>.</p>';
+        pool.forEach(function (sc) {
+          var tBadge = (parseInt(sc.targetMinutes, 10) || 0) > 0 ? ' <span class="tag" style="background:rgba(234,179,8,0.16);color:#FDE047;">⏱ ' + parseInt(sc.targetMinutes, 10) + ' min</span>' : "";
+          var effFmtS = getEffectiveAllowedFormats(sc); var fBadge = effFmtS.length > 0 ? ' <span class="tag" style="background:rgba(34,197,94,0.16);color:#4ADE80;">' + esc(effFmtS.join(" / ")) + '</span>' : "";
+          html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--border);"><div style="min-width:0;"><strong>' + esc(sc.title) + '</strong>' + tBadge + fBadge + '<div class="muted">' + esc(sc.context) + '</div></div><button type="button" class="btn btn-sm btn-primary" data-act="launch-sc" data-id="' + esc(sc.id) + '">Lancer</button></div>';
+        });
+        return html + '</div>';
+      }
+      function renderConduite() {
+        if (!state.activeMesList.length) return '<div class="card" style="text-align:center;padding:28px;"><p class="muted" style="margin:0 0 12px;">Aucune mise en situation active.</p><button type="button" class="btn btn-primary" data-act="tab" data-val="session">Préparer une session</button></div>';
+        var sel = state.activeMesList.find(function (m) { return m.id === state.selectedMesId; }) || state.activeMesList[0];
+        state.selectedMesId = sel.id;
+        var chosenStepIds = sel.selectedStepIds || state.keySteps.map(function (k) { return k.id; });
+        var activeSteps = state.keySteps.filter(function (k) { return chosenStepIds.indexOf(k.id) !== -1; });
+        var html = '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">' + state.activeMesList.map(function (m, i) { var lbl = (m.learners && m.learners.length) ? m.learners.join(" + ") : "Atelier #" + (i + 1); return '<button type="button" class="chip chip-pill' + (m.id === sel.id ? " active" : "") + '" data-act="sel-mes" data-id="' + esc(m.id) + '">' + esc(lbl) + '</button>'; }).join("") + '</div>';
+        var targetMins = parseInt(sel.targetMinutes, 10) || 0;
+        var reached = isTargetReached(sel);
+        var alertMode = getTargetAlertMode();
+        var shouldFlash = reached && (alertMode === "flash" || alertMode === "both");
+        var actionLines = (sel.actions || "").split(/\r?\n/).filter(function (ln) { return ln.trim() !== ""; });
+        var stampedLabels = getStampedTopLabels(sel.actions || "");
+        var remainingSteps = activeSteps.filter(function (ks) { return stampedLabels.indexOf(ks.label) === -1; });
+        var prevParsed = null;
+        var stampedHtml = actionLines.length ? '<div class="stamped-list">' + actionLines.map(function (ln, lIdx) {
+          var curParsed = parseStampedLine(ln);
+          var deltaHtml = "";
+          if (curParsed && prevParsed && curParsed.ms >= prevParsed.ms) {
+            deltaHtml = '<span class="interval-tag" title="Écart depuis le Top précédent">' + esc(formatDeltaSec(curParsed.ms - prevParsed.ms)) + '</span>';
+          }
+          if (curParsed) prevParsed = curParsed;
+          return '<span class="stamped-chip"><span>' + esc(ln) + '</span>' + deltaHtml + '<button type="button" data-act="edit-action-line" data-id="' + esc(sel.id) + '" data-idx="' + lIdx + '" title="Modifier ce Top">✎</button><button type="button" class="del-st" data-act="del-action-line" data-id="' + esc(sel.id) + '" data-idx="' + lIdx + '" title="Retirer ce Top">×</button></span>';
+        }).join("") + '</div>' : "";
+        var roleplayDisp = getCombinedRoleplayDisplay(sel);
+        var isTeamMode = Array.isArray(sel.learners) && sel.learners.length > 1;
+        var notesMap = ensureLearnerNotes(sel);
+        var annotationsHtml = "";
+        if (isTeamMode) {
+          var filLabel = getFiliereLabel(sel);
+          var groupTitle = "Annotations individuelles par apprenant" + (filLabel ? " (" + filLabel + ")" : "");
+          annotationsHtml += '<label>Observations du formateur (ensemble de l’équipe)</label><textarea data-field="observations" data-id="' + esc(sel.id) + '">' + esc(sel.observations || "") + '</textarea>';
+          annotationsHtml += '<div class="ind-group-box"><div class="ind-group-title">' + esc(groupTitle) + '</div><div class="ind-group-sub">Points positifs et points à reprendre propres à chaque membre de l’équipe.</div>';
+          sel.learners.forEach(function (learnerName) {
+            var lnObj = notesMap[learnerName] || { positives: "", improvements: "" };
+            annotationsHtml += '<div class="ind-card"><div class="ind-name">' + esc(learnerName) + '</div>' +
+              '<div><label class="ind-lbl-pos">Points positifs</label><textarea data-ind-field="positives" data-learner="' + esc(learnerName) + '" data-id="' + esc(sel.id) + '" placeholder="Acquis validés pour ' + esc(learnerName) + '..." style="margin-bottom:9px;min-height:68px;">' + esc(lnObj.positives || "") + '</textarea></div>' +
+              '<div><label class="ind-lbl-imp">Points à reprendre</label><textarea data-ind-field="improvements" data-learner="' + esc(learnerName) + '" data-id="' + esc(sel.id) + '" placeholder="Axes de progression pour ' + esc(learnerName) + '..." style="margin-bottom:0;min-height:68px;">' + esc(lnObj.improvements || "") + '</textarea></div>' +
+              '</div>';
+          });
+          annotationsHtml += '</div>';
+        } else {
+          annotationsHtml += '<label>Observations du formateur</label><textarea data-field="observations" data-id="' + esc(sel.id) + '">' + esc(sel.observations || "") + '</textarea>' +
+            '<div class="grid-2"><div><label class="ind-lbl-pos">Points positifs</label><textarea data-field="positives" data-id="' + esc(sel.id) + '">' + esc(sel.positives || "") + '</textarea></div><div><label class="ind-lbl-imp">Points à reprendre</label><textarea data-field="improvements" data-id="' + esc(sel.id) + '">' + esc(sel.improvements || "") + '</textarea></div></div>';
+        }
+        html += '<div class="card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px;"><div><span class="sector-pill">' + esc(sel.format) + '</span> <strong>' + esc(sel.scenarioTitle) + '</strong><div class="muted" style="margin-top:4px;">Équipe : <strong>' + esc((sel.learners || []).join(", ") || "Non attribué") + '</strong></div></div><div style="display:flex;flex-wrap:wrap;gap:6px;"><button type="button" class="btn btn-sm btn-ghost" data-act="open-mes-steps" data-id="' + esc(sel.id) + '">Étapes chrono</button><button type="button" class="btn btn-sm" data-act="open-rotate-mes" data-id="' + esc(sel.id) + '" title="Préparer un nouveau passage avec une autre équipe">Rotation équipe</button></div></div>' +
+          '<div class="muted" style="background:var(--bg-input);padding:9px;border-radius:8px;margin-bottom:12px;">' + esc(sel.scenarioContext) + '</div>' +
+          (sel.scenarioEquipment || roleplayDisp ? '<div class="muted" style="background:rgba(15,23,42,0.75);border:1px solid var(--border);padding:9px;border-radius:8px;margin-bottom:12px;">' +
+          (sel.scenarioEquipment ? '<div style="color:#FDE047;"><strong>Matériel à prévoir :</strong> ' + esc(sel.scenarioEquipment) + '</div>' : "") +
+          (roleplayDisp ? '<div style="margin-top:4px;color:#93C5FD;"><strong>Consignes plastrons :</strong> ' + esc(roleplayDisp) + '</div>' : "") +
+          '</div>' : "") +
+          '<div class="chrono-sticky' + (shouldFlash ? " alert-flash" : "") + '"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><div class="chrono-display' + (sel.running ? " running" : "") + (reached ? " target-reached" : "") + '" data-timer="' + esc(sel.id) + '">' + fmt(elapsedMs(sel)) + '</div>' + (targetMins > 0 ? '<span class="chrono-target-pill' + (reached ? " reached" : "") + '" data-target-badge="' + esc(sel.id) + '">' + (reached ? "Temps repère atteint (" + targetMins + " min)" : "Repère : " + targetMins + " min") + '</span>' : "") + '</div><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"><select data-act="set-alert-mode" aria-label="Alerte temps repère" style="width:auto;margin:0;padding:5px 8px;font-size:11.5px;border-radius:8px;"><option value="flash"' + (alertMode === "flash" ? " selected" : "") + '>⚡ Flash repère</option><option value="vibrate"' + (alertMode === "vibrate" ? " selected" : "") + '>📳 Vibration repère</option><option value="both"' + (alertMode === "both" ? " selected" : "") + '>⚡+📳 Flash & Vibr.</option><option value="none"' + (alertMode === "none" ? " selected" : "") + '>Doré seul</option></select><button type="button" class="btn btn-sm ' + (sel.running ? "btn-amber" : "btn-success") + '" data-act="toggle-timer" data-id="' + esc(sel.id) + '">' + (sel.running ? "Pause" : "Démarrer") + '</button><button type="button" class="btn btn-sm btn-ghost" data-act="reset-timer" data-id="' + esc(sel.id) + '">RAZ</button></div></div><div class="top-chrono-grid">' + remainingSteps.map(function (ks) { return '<button type="button" class="top-btn" data-act="stamp" data-id="' + esc(sel.id) + '" data-label="' + esc(ks.label) + '">+ ' + esc(ks.label) + '</button>'; }).join("") + '</div>' + stampedHtml + '</div>' +
+          annotationsHtml +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"><button type="button" class="btn btn-primary" data-act="copy-mes" data-id="' + esc(sel.id) + '">Copier le bilan</button><button type="button" class="btn btn-success" data-act="close-mes-recap" data-id="' + esc(sel.id) + '">Clôturer la MES</button><button type="button" class="btn btn-danger btn-sm" data-act="del-mes" data-id="' + esc(sel.id) + '">Supprimer</button></div></div>';
+        return html;
+      }
+      function renderHistorique() {
+        var html = '<div class="page-head"><div><h1 class="page-title">Historique des MES</h1><p class="page-desc">Bilans archivés localement avec tops chronos et annotations.</p></div>' + (state.mesHistory.length > 0 ? '<div style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" class="btn btn-primary" data-act="open-pdf-export-modal">Extraire la session en PDF</button><button type="button" class="btn btn-danger" data-act="clear-hist">Effacer tout l’historique</button></div>' : "") + '</div>';
+        if (!state.mesHistory.length) return html + '<div class="card"><p class="muted" style="margin:0;">Aucune mise en situation archivée.</p></div>';
+        state.mesHistory.forEach(function (h) {
+          var indHistText = formatLearnerNotesText(h.learners, h.learnerNotes);
+          var hasDetails = h.observations || h.actions || h.positives || h.improvements || indHistText;
+          html += '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap;"><div>' + (h.format ? '<span class="sector-pill" style="margin-right:6px;">' + esc(h.format) + '</span>' : "") + '<strong>' + esc(h.scenarioTitle) + '</strong> (' + esc(h.duration || "00:00") + ')<div class="muted" style="margin-top:3px;">Apprenant(s) : <strong>' + esc((h.learners || []).join(", ") || "Non précisé") + '</strong> • ' + esc(h.archivedAt || "") + '</div></div><div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" class="btn btn-sm" data-act="copy-hist" data-id="' + esc(h.id) + '">Copier</button><button type="button" class="btn btn-sm btn-danger" data-act="del-hist" data-id="' + esc(h.id) + '">×</button></div></div>';
+          if (hasDetails) {
+            html += '<div class="hist-detail-grid">';
+            if (h.actions) html += '<div class="recap-block" style="margin:0;grid-column:1 / -1;"><div class="recap-label">Actions & Tops Chronos</div><div class="recap-text">' + esc(h.actions) + '</div></div>';
+            if (h.observations) html += '<div class="recap-block" style="margin:0;grid-column:1 / -1;"><div class="recap-label">Observations</div><div class="recap-text">' + esc(h.observations) + '</div></div>';
+            if (indHistText) html += '<div style="grid-column:1 / -1;">' + renderRecapIndividualHtml(h.learners, h.learnerNotes, h) + '</div>';
+            if (h.positives) html += '<div class="recap-block" style="margin:0;"><div class="recap-label" style="color:#4ADE80;">Points positifs</div><div class="recap-text">' + esc(h.positives) + '</div></div>';
+            if (h.improvements) html += '<div class="recap-block" style="margin:0;"><div class="recap-label" style="color:#FCA5A5;">Points à reprendre</div><div class="recap-text">' + esc(h.improvements) + '</div></div>';
+            html += '</div>';
+          }
+          html += '</div>';
+        });
+        return html;
+      }
+      function renderParametres() {
+        var html = '<div class="page-head"><div><h1 class="page-title">Paramètres pédagogiques</h1><p class="page-desc">Créez, modifiez ou supprimez vos scénarios et personnalisez les boutons Top Chrono.</p></div></div>';
+        var fCourse = state.paramFilterCourse || "TOUS";
+        var qSearch = (state.paramSearchQuery || "").trim().toLowerCase();
+        var filteredScenarios = state.scenarios.filter(function (sc) {
+          var matchCourse = (fCourse === "TOUS") || (sc.course === fCourse);
+          var matchText = !qSearch || (sc.title || "").toLowerCase().indexOf(qSearch) !== -1 || (sc.context || "").toLowerCase().indexOf(qSearch) !== -1;
+          return matchCourse && matchText;
+        });
+        var filterPills = ["TOUS"].concat(COURSE_TYPES).map(function (fc) {
+          return '<button type="button" class="chip chip-pill' + (fCourse === fc ? " active" : "") + '" data-act="param-filter-course" data-val="' + fc + '" style="padding:5px 11px;font-size:12px;">' + (fc === "TOUS" ? "Toutes filières" : fc) + '</button>';
+        }).join("");
+        html += '<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;"><div><h2 style="margin:0;font-size:16px;">Mes scénarios (' + filteredScenarios.length + '/' + state.scenarios.length + ')</h2><p class="muted" style="margin:2px 0 0;">Bibliothèque de scénarios personnalisable.</p></div><button type="button" class="btn btn-sm btn-primary" data-act="open-sc-modal">+ Nouveau scénario</button></div>' +
+          '<div class="filter-bar">' + filterPills + '</div>' +
+          '<input type="text" id="inp-param-search" value="' + esc(state.paramSearchQuery || "") + '" placeholder="Rechercher un scénario par titre ou mot-clé..." style="margin-bottom:10px;" />';
+        if (filteredScenarios.length === 0) html += '<p class="muted" style="margin:4px 0;">Aucun scénario ne correspond à ce filtre.</p>';
+        filteredScenarios.forEach(function (sc) {
+          var linkedIds = getScenarioStepIds(sc);
+          var linkedLabels = state.keySteps.filter(function (k) { return linkedIds.indexOf(k.id) !== -1; }).map(function (k) { return k.label; });
+          var tMins = parseInt(sc.targetMinutes, 10) || 0;
+          html += '<div style="padding:11px 0;border-top:1px solid var(--border);">' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px;">' +
+          '<span class="tag">' + esc(sc.course) + '</span>' +
+          (tMins > 0 ? '<span class="tag" style="background:rgba(234,179,8,0.16);color:#FDE047;">⏱ ' + tMins + ' min</span>' : '') +
+          (getEffectiveAllowedFormats(sc).length > 0 ? '<span class="tag" style="background:rgba(34,197,94,0.16);color:#4ADE80;">' + esc(getEffectiveAllowedFormats(sc).join(" / ")) + '</span>' : '') +
+          '</div>' +
+          '<div style="font-size:14.5px;font-weight:800;line-height:1.35;margin-bottom:4px;">' + esc(sc.title) + '</div>' +
+          '<div class="muted" style="line-height:1.4;">' + esc(sc.context) + '</div>' +
+          (sc.equipment ? '<div class="muted" style="margin-top:5px;color:#FDE047;line-height:1.35;"><strong>Matériel :</strong> ' + esc(sc.equipment) + '</div>' : "") +
+          (getCombinedRoleplayDisplay(sc) ? '<div class="muted" style="margin-top:4px;color:#93C5FD;line-height:1.35;"><strong>Plastrons :</strong> ' + esc(getCombinedRoleplayDisplay(sc)) + '</div>' : "") +
+          (linkedLabels.length ? '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;">' + linkedLabels.map(function (lbl) { return '<span class="tag" style="background:rgba(59,130,246,0.14);color:#93C5FD;font-size:10.5px;">⏱ ' + esc(lbl) + '</span>'; }).join("") + '</div>' : "") +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;">' +
+          '<button type="button" class="btn btn-sm" data-act="open-sc-modal" data-id="' + esc(sc.id) + '">Modifier</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-act="dup-sc" data-id="' + esc(sc.id) + '">Dupliquer</button>' +
+          '<button type="button" class="btn btn-sm btn-danger" data-act="del-sc" data-id="' + esc(sc.id) + '">Supprimer</button>' +
+          '</div></div>';
+        });
+        html += '</div><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;"><div><h2 style="margin:0;font-size:16px;">Gestion des Top Chrono (' + state.keySteps.length + ')</h2><p class="muted" style="margin:2px 0 0;">Boutons d’horodatage rapide pendant la MES.</p></div><button type="button" class="btn btn-sm btn-primary" data-act="open-top-modal">+ Nouveau Top</button></div>';
+        state.keySteps.forEach(function (ks, idx) {
+          html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--border);"><div><strong>' + (idx + 1) + '. ' + esc(ks.label) + '</strong></div><div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" class="btn btn-sm btn-ghost" data-act="move-top-up" data-idx="' + idx + '"' + (idx === 0 ? " disabled" : "") + '>↑</button><button type="button" class="btn btn-sm btn-ghost" data-act="move-top-down" data-idx="' + idx + '"' + (idx === state.keySteps.length - 1 ? " disabled" : "") + '>↓</button><button type="button" class="btn btn-sm" data-act="open-top-modal" data-id="' + esc(ks.id) + '">Modifier</button><button type="button" class="btn btn-sm btn-danger" data-act="del-top" data-id="' + esc(ks.id) + '">Supprimer</button></div></div>';
+        });
+        html += '</div><div class="card"><h2 style="margin:0 0 8px;font-size:16px;">Sauvegarde & Export des données</h2><div style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" class="btn" data-act="export-json">Exporter JSON</button><label class="btn" style="margin:0;cursor:pointer;">Importer JSON<input type="file" id="inp-import-json" accept="application/json" class="hidden" /></label><button type="button" class="btn btn-ghost btn-sm" data-act="reset-defaults">Restaurer exemples</button></div></div>';
+        return html;
+      }
+      function openModal(title, bodyHtml) {
+        document.getElementById("modal-root").innerHTML = '<div class="modal-backdrop" data-act="close-modal-bg"><div class="modal-box" role="dialog" aria-modal="true"><div class="modal-head"><h3 class="modal-title">' + esc(title) + '</h3><button type="button" class="btn btn-sm btn-ghost" data-act="close-modal">✕</button></div>' + bodyHtml + '</div></div>';
+      }
+      function closeModal() { document.getElementById("modal-root").innerHTML = ""; }
+      function showScenarioModal(scId) {
+        var sc = scId ? state.scenarios.find(function (x) { return x.id === scId; }) : null;
+        var currentCourse = sc ? sc.course : state.session.courseType;
+        var chosenIds = sc ? getScenarioStepIds(sc) : state.keySteps.map(function (k) { return k.id; });
+        var topsChecklistHtml = state.keySteps.map(function (ks) {
+          var checked = chosenIds.indexOf(ks.id) !== -1 ? " checked" : "";
+          return '<label style="display:flex;align-items:center;gap:8px;padding:6px 8px;margin:0;border-radius:7px;background:var(--bg-input);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:13px;"><input type="checkbox" class="sc-top-chk" value="' + esc(ks.id) + '"' + checked + ' style="width:auto;margin:0;" /><span>' + esc(ks.label) + '</span></label>';
+        }).join("");
+        var curTarget = sc && sc.targetMinutes ? String(sc.targetMinutes) : "";
+        var chkBin = (sc && Array.isArray(sc.allowedFormats) && sc.allowedFormats.indexOf("Binôme") !== -1) ? " checked" : "";
+        var chkTri = (sc && Array.isArray(sc.allowedFormats) && sc.allowedFormats.indexOf("Trinôme") !== -1) ? " checked" : "";
+        var body = '<form id="form-scenario" data-id="' + esc(scId || "") + '">' +
+          '<label>Titre du scénario</label><input type="text" id="sc-title" required value="' + esc(sc ? sc.title : "") + '" />' +
+          '<div class="grid-2"><div><label>Filière</label><select id="sc-course">' +
+          '<option value="PSC"' + (currentCourse === "PSC" ? " selected" : "") + '>PSC</option>' +
+          '<option value="PSE"' + (currentCourse === "PSE" ? " selected" : "") + '>PSE</option>' +
+          '<option value="STGN1"' + (currentCourse === "STGN1" ? " selected" : "") + '>STGN1</option>' +
+          '<option value="SST"' + (currentCourse === "SST" ? " selected" : "") + '>SST</option>' +
+          '<option value="TOUS"' + (currentCourse === "TOUS" ? " selected" : "") + '>Toutes filières</option>' +
+          '</select></div>' +
+          '<div><label>Durée repère cible (minutes, optionnel)</label><input type="text" inputmode="numeric" id="sc-target-mins" value="' + esc(curTarget) + '" placeholder="Ex: 6, 8, 10..." /></div></div>' +
+          '<label>Contexte</label><textarea id="sc-context" required>' + esc(sc ? sc.context : "") + '</textarea>' +
+          '<div style="margin-bottom:11px;padding:10px 11px;border-radius:10px;background:rgba(15,23,42,0.55);border:1px solid var(--border);">' +
+          '<label style="margin-bottom:5px;color:#EAB308;">Matériel à prévoir</label>' +
+          '<textarea id="sc-equipment" placeholder="Ex: mannequin, DAE de formation, garrot, gants..." style="margin-bottom:0;min-height:64px;">' + esc(sc ? (sc.equipment || "") : "") + '</textarea>' +
+          '</div>' +
+          '<div style="margin-bottom:12px;padding:10px 11px;border-radius:10px;background:rgba(15,23,42,0.55);border:1px solid var(--border);">' +
+          '<label style="margin-bottom:5px;color:#93C5FD;">Consignes plastrons (Victime & Témoin)</label>' +
+          '<label style="margin-bottom:4px;color:#E2E8F0;font-size:12px;">Victime</label>' +
+          '<textarea id="sc-victim-notes" placeholder="Ex: Allongée, consciente, douleur vive..." style="margin-bottom:8px;min-height:58px;">' + esc((function () {
+            if (!sc) return "";
+            var v = getVictimNotes(sc);
+            if (v) return v;
+            var raw = sc.roleplayNotes || "";
+            var mV = raw.match(/Victime\s*:\s*([^/\n]+)/i);
+            return mV ? mV[1].trim() : "";
+          })()) + '</textarea>' +
+          '<label style="margin-bottom:4px;color:#E2E8F0;font-size:12px;">Témoin</label>' +
+          '<textarea id="sc-witness-notes" placeholder="Ex: À proximité, peut appeler les secours ou chercher le DAE..." style="margin-bottom:0;min-height:58px;">' + esc((function () {
+            if (!sc) return "";
+            var w = getWitnessNotes(sc);
+            if (w) return w;
+            var raw = sc.roleplayNotes || "";
+            var mW = raw.match(/T[ée]moin\s*:\s*(.+)$/i);
+            return mW ? mW[1].trim() : "";
+          })()) + '</textarea>' +
+          '</div>' +
+          '<div id="sc-fmt-restriction-box" style="margin-bottom:12px;padding:10px 11px;border-radius:10px;background:rgba(15,23,42,0.55);border:1px solid var(--border);">' +
+          (function () {
+            if (currentCourse === "PSC") {
+              return '<label style="margin-bottom:5px;color:#4ADE80;">Format d’attribution (PSC)</label>' +
+                '<div class="muted" style="margin-bottom:0;color:#CBD5E1;">Les scénarios PSC sont limités au format <strong>Solo</strong>.</div>';
+            }
+            return '<label style="margin-bottom:5px;color:#4ADE80;">Formats d’attribution (' + esc(currentCourse) + ')</label>' +
+              '<div class="muted" style="margin-bottom:7px;">Sélectionnez <strong>Binôme</strong> et/ou <strong>Trinôme</strong> pour ce scénario.</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:12px;">' +
+              '<label style="display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--text);cursor:pointer;font-size:13px;"><input type="checkbox" class="sc-fmt-chk" value="Binôme"' + (chkBin || (currentCourse === "PSE" || currentCourse === "STGN1" ? " checked" : "")) + ' style="width:auto;margin:0;" /><span>Binôme</span></label>' +
+              '<label style="display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--text);cursor:pointer;font-size:13px;"><input type="checkbox" class="sc-fmt-chk" value="Trinôme"' + chkTri + ' style="width:auto;margin:0;" /><span>Trinôme</span></label>' +
+              '</div>';
+          })() +
+          '</div>' +
+          '<div style="margin-bottom:12px;padding:11px;border-radius:10px;background:rgba(15,23,42,0.65);border:1px solid var(--border);"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;"><label style="margin:0;color:#93C5FD;">Top Chrono associés</label><div style="display:flex;gap:5px;"><button type="button" class="btn btn-sm btn-ghost" data-act="sc-tops-all" style="padding:3px 8px;font-size:11px;">Tout cocher</button><button type="button" class="btn btn-sm btn-ghost" data-act="sc-tops-none" style="padding:3px 8px;font-size:11px;">Aucun</button></div></div><div id="sc-tops-list" style="display:grid;grid-template-columns:1fr;gap:6px;max-height:175px;overflow-y:auto;margin-bottom:8px;">' + topsChecklistHtml + '</div><div style="display:flex;gap:6px;"><input type="text" id="sc-inline-top-input" placeholder="Nouveau Top rapide..." style="margin-bottom:0;padding:7px 9px;font-size:13px;" /><button type="button" class="btn btn-sm btn-primary" data-act="sc-add-inline-top">+ Top</button></div></div>' +
+          '<button type="submit" class="btn btn-primary" style="width:100%;">Enregistrer le scénario</button></form>';
+        openModal(sc ? "Modifier le scénario" : "Créer un scénario", body);
+      }
+      function showTopModal(topId) {
+        var top = topId ? state.keySteps.find(function (x) { return x.id === topId; }) : null;
+        openModal(top ? "Modifier le Top Chrono" : "Créer un Top Chrono", '<form id="form-top" data-id="' + esc(topId || "") + '"><label>Libellé du Top Chrono</label><input type="text" id="top-label" required value="' + esc(top ? top.label : "") + '" /><button type="submit" class="btn btn-primary" style="width:100%;">Enregistrer</button></form>');
+      }
+      function showMesRecapModal(mesId) {
+        var mes = state.activeMesList.find(function (m) { return m.id === mesId; }); if (!mes) return;
+        var dur = fmt(elapsedMs(mes));
+        var isTeam = Array.isArray(mes.learners) && mes.learners.length > 1;
+        var pointsBlock = isTeam
+          ? renderRecapIndividualHtml(mes.learners, mes.learnerNotes, mes)
+          : '<div class="grid-2"><div class="recap-block"><div class="recap-label" style="color:#4ADE80;">Points positifs</div><div class="recap-text">' + (mes.positives && mes.positives.trim() ? esc(mes.positives.trim()) : '<span class="muted">—</span>') + '</div></div><div class="recap-block"><div class="recap-label" style="color:#FCA5A5;">Points à reprendre</div><div class="recap-text">' + (mes.improvements && mes.improvements.trim() ? esc(mes.improvements.trim()) : '<span class="muted">—</span>') + '</div></div></div>';
+        openModal("Récapitulatif & Débriefing de la MES",
+          '<div style="margin-bottom:12px;"><span class="sector-pill">' + esc(mes.format || "MES") + '</span> <strong style="font-size:15.5px;">' + esc(mes.scenarioTitle) + '</strong><div class="muted" style="margin-top:4px;">Apprenant(s) : <strong>' + esc((mes.learners || []).join(", ") || "Non attribué") + '</strong> • Durée totale : <strong>' + esc(dur) + '</strong></div></div>' +
+          '<div class="recap-block"><div class="recap-label">Contexte du scénario</div><div class="recap-text">' + (mes.scenarioContext && mes.scenarioContext.trim() ? esc(mes.scenarioContext.trim()) : '<span class="muted">—</span>') + '</div></div>' +
+          '<div class="recap-block"><div class="recap-label">Tops Chronos & Actions réalisées</div><div class="recap-text">' + (mes.actions && mes.actions.trim() ? esc(mes.actions.trim()) : '<span class="muted">Aucun top chrono relevé.</span>') + '</div></div>' +
+          '<div class="recap-block"><div class="recap-label">Observations du formateur</div><div class="recap-text">' + (mes.observations && mes.observations.trim() ? esc(mes.observations.trim()) : '<span class="muted">Aucune observation.</span>') + '</div></div>' +
+          pointsBlock +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);"><button type="button" class="btn btn-success" style="flex:1;min-width:140px;" data-act="confirm-archive-mes" data-id="' + esc(mes.id) + '">Archiver dans l’historique</button><button type="button" class="btn btn-danger" style="flex:1;min-width:140px;" data-act="confirm-delete-mes" data-id="' + esc(mes.id) + '">Supprimer</button></div>' +
+          '<div style="text-align:center;margin-top:8px;"><button type="button" class="btn btn-sm btn-ghost" data-act="close-modal">Revenir à la conduite</button></div>');
+      }
+      function showPdfExportModal() {
+        if (!state.mesHistory.length) { toast("Aucune MES archivée"); return; }
+        var todayFr = new Date().toLocaleDateString("fr-FR");
+        var listHtml = state.mesHistory.map(function (h, idx) {
+          return '<label style="display:flex;align-items:flex-start;gap:9px;padding:8px 10px;margin:0;border-radius:8px;background:var(--bg-input);border:1px solid var(--border);color:var(--text);cursor:pointer;"><input type="checkbox" class="pdf-mes-chk" value="' + esc(h.id) + '" checked style="width:auto;margin-top:3px;" /><div style="min-width:0;font-size:13px;"><strong>' + (idx + 1) + '. ' + esc(h.scenarioTitle) + '</strong> (' + esc(h.duration || "00:00") + ')<div class="muted">' + esc((h.learners || []).join(", ") || "N/C") + ' • ' + esc(h.archivedAt || "") + '</div></div></label>';
+        }).join("");
+        openModal("Extraction PDF de la session", '<form id="form-export-pdf"><label>Titre de la session</label><input type="text" id="pdf-session-title" required value="Session ' + esc(state.session.courseType || "Secourisme") + ' — ' + esc(todayFr) + '" /><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;"><label style="margin:0;color:#93C5FD;">MES à inclure (' + state.mesHistory.length + ')</label><div style="display:flex;gap:5px;"><button type="button" class="btn btn-sm btn-ghost" data-act="pdf-select-all" style="padding:3px 8px;font-size:11px;">Tout cocher</button><button type="button" class="btn btn-sm btn-ghost" data-act="pdf-select-none" style="padding:3px 8px;font-size:11px;">Aucun</button></div></div><div id="pdf-mes-list" style="display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto;margin-bottom:14px;">' + listHtml + '</div><button type="submit" class="btn btn-primary" style="width:100%;">Générer le PDF de la session</button></form>');
+      }
+      function generateSessionPdfPrintView(sessionTitle, selectedItems) {
+        var nowStr = new Date().toLocaleDateString("fr-FR") + " à " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+        var cardsHtml = selectedItems.map(function (h, i) {
+          var indPdf = formatLearnerNotesText(h.learners, h.learnerNotes);
+          var pdfPtsHtml = (Array.isArray(h.learners) && h.learners.length > 1)
+            ? ('<div style="background:#fff;border:1px solid #E2E8F0;border-radius:7px;padding:8px 10px;margin-bottom:8px;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#1E3A8A;margin-bottom:3px;">Annotations individuelles par apprenant</div><div style="white-space:pre-wrap;font-size:12.5px;">' + esc(indPdf || "—") + '</div></div>')
+            : ('<div style="background:#fff;border:1px solid #E2E8F0;border-radius:7px;padding:8px 10px;margin-bottom:8px;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#15803D;margin-bottom:3px;">Points positifs</div><div style="white-space:pre-wrap;font-size:12.5px;">' + esc(h.positives || "—") + '</div></div><div style="background:#fff;border:1px solid #E2E8F0;border-radius:7px;padding:8px 10px;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#B91C1C;margin-bottom:3px;">Points à reprendre</div><div style="white-space:pre-wrap;font-size:12.5px;">' + esc(h.improvements || "—") + '</div></div>');
+          return '<div style="border:1px solid #CBD5E1;border-radius:10px;padding:14px;margin-bottom:16px;page-break-inside:avoid;background:#F8FAFC;"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:1px solid #CBD5E1;padding-bottom:7px;margin-bottom:8px;font-size:14.5px;"><div><span style="background:#0B1E3D;color:#fff;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:800;">MES #' + (i + 1) + '</span> <strong>' + esc(h.scenarioTitle) + '</strong></div><div style="font-size:12px;color:#475569;">Durée : <strong>' + esc(h.duration || "00:00") + '</strong> • ' + esc(h.archivedAt || "") + '</div></div><div style="margin-bottom:10px;font-size:13px;">Apprenant(s) : <strong>' + esc((h.learners || []).join(", ") || "N/C") + '</strong></div><div style="background:#fff;border:1px solid #E2E8F0;border-radius:7px;padding:8px 10px;margin-bottom:8px;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#1E3A8A;margin-bottom:3px;">Actions & Tops Chronos</div><div style="white-space:pre-wrap;font-size:12.5px;">' + esc(h.actions || "—") + '</div></div><div style="background:#fff;border:1px solid #E2E8F0;border-radius:7px;padding:8px 10px;margin-bottom:8px;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#1E3A8A;margin-bottom:3px;">Observations</div><div style="white-space:pre-wrap;font-size:12.5px;">' + esc(h.observations || "—") + '</div></div>' + pdfPtsHtml + '</div>';
+        }).join("");
+        var closeTag = "</" + "script>";
+        var printDoc = '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><title>' + esc(sessionTitle) + '</title><style>body{font-family:Arial,Helvetica,sans-serif;color:#0F172A;margin:0;padding:20px;background:#fff;font-size:13px;line-height:1.45;}.no-print-bar{background:#0B1E3D;color:#fff;padding:10px 14px;border-radius:8px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}.print-btn{background:#22C55E;color:#052e16;border:none;padding:8px 14px;border-radius:6px;font-weight:800;cursor:pointer;}@media print{.no-print-bar{display:none!important;}body{padding:0;}}</style></head><body><div class="no-print-bar"><span>Compte-rendu PDF (' + selectedItems.length + ' MES)</span><button class="print-btn" onclick="window.print()">Enregistrer en PDF / Imprimer</button></div><div style="border-bottom:3px solid #0B1E3D;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;"><div><div style="font-size:11px;font-weight:800;color:#1E3A8A;text-transform:uppercase;">Conduite de formation secourisme</div><h1 style="margin:4px 0 0;font-size:20px;font-weight:900;color:#0B1E3D;">' + esc(sessionTitle) + '</h1></div><div style="font-size:12px;color:#475569;text-align:right;">Édité le ' + esc(nowStr) + '</div></div>' + cardsHtml + '<script>window.onload=function(){setTimeout(function(){window.print();},250);};' + closeTag + '</body></html>';
+        var win = window.open("", "_blank");
+        if (win) { win.document.open(); win.document.write(printDoc); win.document.close(); } else { toast("Autorisez l'ouverture de la fenêtre d'impression"); }
+      }
+      function showMesStepsModal(mesId) {
+        var mes = state.activeMesList.find(function (m) { return m.id === mesId; }); if (!mes) return;
+        var chosen = mes.selectedStepIds || state.keySteps.map(function (k) { return k.id; });
+        var listHtml = state.keySteps.map(function (ks) { return '<label style="display:flex;align-items:center;gap:8px;padding:6px 0;color:var(--text);cursor:pointer;"><input type="checkbox" class="mes-top-chk" value="' + esc(ks.id) + '"' + (chosen.indexOf(ks.id) !== -1 ? " checked" : "") + ' style="width:auto;margin:0;" /><span>' + esc(ks.label) + '</span></label>'; }).join("");
+        openModal("Top Chrono affichés", '<form id="form-mes-steps" data-id="' + esc(mesId) + '">' + listHtml + '<button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;">Valider</button></form>');
+      }
+      function showRotateMesModal(mesId) {
+        var mes = state.activeMesList.find(function (m) { return m.id === mesId; }); if (!mes) return;
+        var sz = state.session.teamSize || 1;
+        var suggested = state.session.learners.filter(function (n) { return (mes.learners || []).indexOf(n) === -1; }).slice(0, sz);
+        var prefill = suggested.length ? suggested.join(", ") : "";
+        openModal("Rotation d’équipe sur ce scénario",
+          '<form id="form-rotate-mes" data-id="' + esc(mesId) + '">' +
+          '<p class="muted" style="margin:0 0 10px;">Crée un nouveau passage vierge (chrono à 00:00) pour <strong>' + esc(mes.scenarioTitle) + '</strong>.</p>' +
+          '<label>Nouveaux apprenants (séparés par virgule)</label>' +
+          '<input type="text" id="rot-learners" required value="' + esc(prefill) + '" placeholder="Ex: Lucas, Chloé..." />' +
+          '<button type="submit" class="btn btn-primary" style="width:100%;">Créer le nouveau passage</button>' +
+          '</form>'
+        );
+      }
+      document.addEventListener("input", function (e) {
+        if (e.target && e.target.id === "inp-param-search") {
+          state.paramSearchQuery = e.target.value;
+          var pos = e.target.selectionStart;
+          render();
+          var reInp = document.getElementById("inp-param-search");
+          if (reInp) { reInp.focus(); try { reInp.setSelectionRange(pos, pos); } catch (err) {} }
+          return;
+        }
+        var indF = e.target.getAttribute("data-ind-field");
+        if (indF) {
+          var mInd = state.activeMesList.find(function (x) { return x.id === e.target.getAttribute("data-id"); });
+          var lName = e.target.getAttribute("data-learner");
+          if (mInd && lName) {
+            var map = ensureLearnerNotes(mInd);
+            if (!map[lName]) map[lName] = { positives: "", improvements: "" };
+            map[lName][indF] = e.target.value;
+            saveState();
+          }
+          return;
+        }
+        var f = e.target.getAttribute("data-field"); if (!f) return;
+        var m = state.activeMesList.find(function (x) { return x.id === e.target.getAttribute("data-id"); });
+        if (m) {
+          m[f] = e.target.value;
+          saveState();
+        }
+      });
+      document.addEventListener("change", function (e) {
+        var chAct = e.target && e.target.getAttribute ? e.target.getAttribute("data-act") : "";
+        if (chAct === "draft-set-sc" || chAct === "draft-swap-learner" || chAct === "draft-move-learner" || chAct === "set-alert-mode") {
+          e.target.click();
+          return;
+        }
+        if (e.target && e.target.id === "sc-course") {
+          var box = document.getElementById("sc-fmt-restriction-box");
+          var chosenC = e.target.value;
+          if (box) {
+            if (chosenC === "PSC") {
+              box.innerHTML = '<label style="margin-bottom:5px;color:#4ADE80;">Format d’attribution (PSC)</label><div class="muted" style="margin-bottom:0;color:#CBD5E1;">Les scénarios PSC sont limités au format <strong>Solo</strong>.</div>';
+            } else {
+              box.innerHTML = '<label style="margin-bottom:5px;color:#4ADE80;">Formats d’attribution (' + esc(chosenC) + ')</label>' +
+                '<div class="muted" style="margin-bottom:7px;">Sélectionnez <strong>Binôme</strong> et/ou <strong>Trinôme</strong> pour ce scénario.</div>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:12px;">' +
+                '<label style="display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--text);cursor:pointer;font-size:13px;"><input type="checkbox" class="sc-fmt-chk" value="Binôme" checked style="width:auto;margin:0;" /><span>Binôme</span></label>' +
+                '<label style="display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--text);cursor:pointer;font-size:13px;"><input type="checkbox" class="sc-fmt-chk" value="Trinôme" style="width:auto;margin:0;" /><span>Trinôme</span></label>' +
+                '</div>';
+            }
+          }
+          return;
+        }
+        if (e.target && e.target.id === "chk-balance-rem") {
+          state.session.balanceRemainder = !!e.target.checked;
+          saveState();
+          return;
+        }
+        if (e.target && e.target.id === "inp-import-json" && e.target.files && e.target.files[0]) {
+          var reader = new FileReader();
+          reader.onload = function (ev) { try { state = Object.assign(defaultState(), JSON.parse(ev.target.result)); saveState(); render(); toast("Sauvegarde importée"); } catch (err) { toast("Fichier JSON invalide"); } };
+          reader.readAsText(e.target.files[0]);
+        }
+      });
+      document.addEventListener("submit", function (e) {
+        var form = e.target; if (!form || !form.id) return; e.preventDefault();
+        if (form.id === "form-scenario") {
+          var scId = form.getAttribute("data-id"), title = document.getElementById("sc-title").value.trim(), course = document.getElementById("sc-course").value, context = document.getElementById("sc-context").value.trim(), equipment = document.getElementById("sc-equipment").value.trim();
+          var victimNotes = document.getElementById("sc-victim-notes").value.trim();
+          var witnessNotes = document.getElementById("sc-witness-notes").value.trim();
+          var combinedRp = [];
+          if (victimNotes) combinedRp.push("Victime : " + victimNotes);
+          if (witnessNotes) combinedRp.push("Témoin : " + witnessNotes);
+          var roleplayNotes = combinedRp.join(" / ");
+          var targetMinutes = parseInt((document.getElementById("sc-target-mins").value || "").replace(/[^0-9]/g, ""), 10) || 0;
+          var selectedStepIds = Array.prototype.map.call(form.querySelectorAll(".sc-top-chk:checked"), function (c) { return c.value; });
+          var allowedFormats = (course === "PSC")
+            ? ["Solo"]
+            : Array.prototype.map.call(form.querySelectorAll(".sc-fmt-chk:checked"), function (c) { return c.value; });
+          if ((course === "PSE" || course === "STGN1") && allowedFormats.length === 0) {
+            allowedFormats = ["Binôme", "Trinôme"];
+          }
+          var scPayload = { title: title, course: course, context: context, equipment: equipment, victimNotes: victimNotes, witnessNotes: witnessNotes, roleplayNotes: roleplayNotes, targetMinutes: targetMinutes, allowedFormats: allowedFormats, stepIds: selectedStepIds };
+          if (scId) { var idx = state.scenarios.findIndex(function (x) { return x.id === scId; }); if (idx !== -1) state.scenarios[idx] = Object.assign({}, state.scenarios[idx], scPayload); }
+          else { state.scenarios.unshift(Object.assign({ id: uid("sc") }, scPayload)); }
+          closeModal(); saveState(); render(); toast(scId ? "Scénario modifié" : "Scénario créé");
+        } else if (form.id === "form-top") {
+          var topId = form.getAttribute("data-id"), label = document.getElementById("top-label").value.trim();
+          if (topId) { var idxT = state.keySteps.findIndex(function (x) { return x.id === topId; }); if (idxT !== -1) state.keySteps[idxT].label = label; }
+          else { state.keySteps.push({ id: uid("ks"), label: label }); }
+          closeModal(); saveState(); render(); toast(topId ? "Top modifié" : "Top ajouté");
+        } else if (form.id === "form-mes-steps") {
+          var mes = state.activeMesList.find(function (m) { return m.id === form.getAttribute("data-id"); });
+          if (mes) { mes.selectedStepIds = Array.prototype.map.call(form.querySelectorAll(".mes-top-chk:checked"), function (c) { return c.value; }); closeModal(); saveState(); render(); }
+        } else if (form.id === "form-export-pdf") {
+          var titleInput = document.getElementById("pdf-session-title");
+          var sessionTitle = titleInput && titleInput.value.trim() ? titleInput.value.trim() : "Session de formation secourisme";
+          var selectedIds = Array.prototype.map.call(form.querySelectorAll(".pdf-mes-chk:checked"), function (c) { return c.value; });
+          if (!selectedIds.length) { toast("Sélectionnez au moins une MES"); return; }
+          var selectedItems = state.mesHistory.filter(function (h) { return selectedIds.indexOf(h.id) !== -1; });
+          closeModal(); generateSessionPdfPrintView(sessionTitle, selectedItems);
+        } else if (form.id === "form-rotate-mes") {
+          var baseMes = state.activeMesList.find(function (m) { return m.id === form.getAttribute("data-id"); });
+          var rotRaw = document.getElementById("rot-learners").value.trim();
+          if (baseMes && rotRaw) {
+            var rotGrp = rotRaw.split(/[\n,;]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+            var rotFmt = (baseMes.format ? baseMes.format.split(" • ")[0] : state.session.courseType) + " • " + getFormatNameFromSize(rotGrp.length);
+            var nextMes = { id: uid("mes"), format: rotFmt, learners: rotGrp, scenarioTitle: baseMes.scenarioTitle, scenarioContext: baseMes.scenarioContext || "", scenarioEquipment: baseMes.scenarioEquipment || "", scenarioVictimNotes: baseMes.scenarioVictimNotes || "", scenarioWitnessNotes: baseMes.scenarioWitnessNotes || "", scenarioRoleplay: baseMes.scenarioRoleplay || "", targetMinutes: baseMes.targetMinutes || 0, learnerNotes: {}, selectedStepIds: (baseMes.selectedStepIds || []).slice(), elapsedMs: 0, running: false, startedAt: null, observations: "", actions: "", positives: "", improvements: "", debrief: "" };
+            state.activeMesList.push(nextMes);
+            state.selectedMesId = nextMes.id;
+            closeModal(); saveState(); render(); toast("Nouveau passage créé");
+          }
+        }
+      });
+      document.addEventListener("click", function (e) {
+        var t = e.target.closest("[data-act]"); if (!t) return;
+        var act = t.getAttribute("data-act");
+        if (act === "close-modal" || (act === "close-modal-bg" && e.target === t)) { closeModal(); return; }
+        if (act === "tab") { state.activeTab = t.getAttribute("data-val"); saveState(); render(); }
+        else if (act === "course") { var chosenCourse = t.getAttribute("data-val"); state.session.courseType = chosenCourse; state.session.teamSize = (chosenCourse === "PSE" || chosenCourse === "STGN1") ? 2 : 1; saveState(); render(); }
+        else if (act === "team-size") { state.session.teamSize = parseInt(t.getAttribute("data-val"), 10) || 1; saveState(); render(); }
+        else if (act === "add-learners") { var inp = document.getElementById("inp-learners"); if (inp && inp.value.trim()) { state.session.learners = state.session.learners.concat(inp.value.split(/[\n,;]+/).map(function (x) { return x.trim(); }).filter(Boolean)); saveState(); render(); } }
+        else if (act === "rem-learner") { state.session.learners.splice(parseInt(t.getAttribute("data-idx"), 10), 1); saveState(); render(); }
+        else if (act === "clear-learners") { state.session.learners = []; saveState(); render(); }
+        else if (act === "random-assign") {
+          var list = state.session.learners.slice(); if (!list.length) { toast("Ajoutez d'abord des apprenants"); return; }
+          for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = list[i]; list[i] = list[j]; list[j] = tmp; }
+          var sz = state.session.teamSize || 1, coursePool = state.scenarios.filter(function (s) { return s.course === state.session.courseType || s.course === "TOUS"; });
+          if (!coursePool.length) coursePool = state.scenarios.slice();
+          var groups = buildBalancedGroups(list, sz, true);
+          var drafts = [];
+          for (var g = 0; g < groups.length; g++) {
+            var grp = groups[g];
+            var compatiblePool = coursePool.filter(function (s) { return isScenarioAllowedForSize(s, grp.length); });
+            var pickPool = compatiblePool.length ? compatiblePool : coursePool;
+            var pick = pickPool.length ? pickPool[g % pickPool.length] : null;
+            drafts.push({
+              learners: grp,
+              formatSize: grp.length,
+              scenarioId: pick ? pick.id : ""
+            });
+          }
+          state.session.draftGroups = drafts;
+          saveState();
+          render();
+          toast(drafts.length + " équipe(s) tirée(s) — Ajustez ou lancez");
+        }
+        else if (act === "clear-drafts") {
+          state.session.draftGroups = [];
+          saveState();
+          render();
+        }
+        else if (act === "draft-set-fmt") {
+          var dFmtIdx = parseInt(t.getAttribute("data-gidx"), 10);
+          var newFmtSz = parseInt(t.getAttribute("data-fmt"), 10) || 1;
+          if (Array.isArray(state.session.draftGroups) && state.session.draftGroups[dFmtIdx]) {
+            state.session.draftGroups[dFmtIdx].formatSize = newFmtSz;
+            saveState();
+            render();
+          }
+        }
+        else if (act === "draft-set-sc") {
+          var dScIdx = parseInt(t.getAttribute("data-gidx"), 10);
+          if (Array.isArray(state.session.draftGroups) && state.session.draftGroups[dScIdx]) {
+            state.session.draftGroups[dScIdx].scenarioId = t.value;
+            saveState();
+          }
+        }
+        else if (act === "draft-swap-learner") {
+          var valSwap = t.value;
+          if (valSwap) {
+            var partsS = valSwap.split(":");
+            var gA = parseInt(t.getAttribute("data-gidx"), 10);
+            var mA = parseInt(t.getAttribute("data-midx"), 10);
+            var gB = parseInt(partsS[0], 10);
+            var mB = parseInt(partsS[1], 10);
+            var dgList = state.session.draftGroups || [];
+            if (dgList[gA] && dgList[gB] && dgList[gA].learners[mA] !== undefined && dgList[gB].learners[mB] !== undefined) {
+              var tempName = dgList[gA].learners[mA];
+              dgList[gA].learners[mA] = dgList[gB].learners[mB];
+              dgList[gB].learners[mB] = tempName;
+              saveState();
+              render();
+              toast("Apprenants permutés");
+            }
+          }
+        }
+        else if (act === "draft-move-learner") {
+          var valMove = t.value;
+          if (valMove !== "") {
+            var gFrom = parseInt(t.getAttribute("data-gidx"), 10);
+            var mFrom = parseInt(t.getAttribute("data-midx"), 10);
+            var gTo = parseInt(valMove, 10);
+            var dgArr = state.session.draftGroups || [];
+            if (dgArr[gFrom] && dgArr[gTo] && dgArr[gFrom].learners[mFrom] !== undefined) {
+              var movedPerson = dgArr[gFrom].learners.splice(mFrom, 1)[0];
+              dgArr[gTo].learners.push(movedPerson);
+              dgArr[gFrom].formatSize = Math.max(1, Math.min(3, dgArr[gFrom].learners.length || 1));
+              dgArr[gTo].formatSize = Math.max(1, Math.min(3, dgArr[gTo].learners.length || 1));
+              state.session.draftGroups = dgArr.filter(function (grpItem) { return grpItem.learners && grpItem.learners.length > 0; });
+              saveState();
+              render();
+              toast(movedPerson + " déplacé");
+            }
+          }
+        }
+        else if (act === "launch-draft-one" || act === "launch-all-drafts") {
+          var allDrafts = state.session.draftGroups || [];
+          if (!allDrafts.length) return;
+          var toLaunch = (act === "launch-draft-one")
+            ? [allDrafts[parseInt(t.getAttribute("data-gidx"), 10)]].filter(Boolean)
+            : allDrafts.slice();
+          if (!toLaunch.length) return;
+          var fallbackScPool = state.scenarios.filter(function (s) { return s.course === state.session.courseType || s.course === "TOUS"; });
+          if (!fallbackScPool.length) fallbackScPool = state.scenarios.slice();
+          var createdMes = [];
+          for (var dl = 0; dl < toLaunch.length; dl++) {
+            var dItem = toLaunch[dl];
+            var fSz = dItem.formatSize || (dItem.learners ? dItem.learners.length : 1) || 1;
+            var fName = fSz === 1 ? "Solo" : (fSz === 2 ? "Binôme" : "Trinôme");
+            var chosenSc = state.scenarios.find(function (x) { return x.id === dItem.scenarioId; }) || fallbackScPool[dl % fallbackScPool.length] || { title: "MES " + state.session.courseType, context: "" };
+            createdMes.push({
+              id: uid("mes"),
+              format: state.session.courseType + " • " + fName,
+              learners: (dItem.learners || []).slice(),
+              scenarioTitle: chosenSc.title,
+              scenarioContext: chosenSc.context || "",
+              scenarioEquipment: chosenSc.equipment || "",
+              scenarioVictimNotes: getVictimNotes(chosenSc),
+              scenarioWitnessNotes: getWitnessNotes(chosenSc),
+              scenarioRoleplay: getCombinedRoleplayDisplay(chosenSc),
+              targetMinutes: chosenSc.targetMinutes || 0,
+              learnerNotes: {},
+              selectedStepIds: getScenarioStepIds(chosenSc),
+              elapsedMs: 0,
+              running: false,
+              startedAt: null,
+              observations: "",
+              actions: "",
+              positives: "",
+              improvements: "",
+              debrief: ""
+            });
+          }
+          if (act === "launch-draft-one") {
+            var remIdx = parseInt(t.getAttribute("data-gidx"), 10);
+            state.session.draftGroups.splice(remIdx, 1);
+            state.activeMesList = state.activeMesList.concat(createdMes);
+          } else {
+            state.session.draftGroups = [];
+            state.activeMesList = createdMes;
+          }
+          state.selectedMesId = createdMes[0].id;
+          state.activeTab = "conduite";
+          saveState();
+          render();
+          toast(createdMes.length + " MES lancée(s)");
+        }
+        else if (act === "set-alert-mode") {
+          state.session.targetAlertMode = t.value || "flash";
+          saveState();
+          render();
+        }
+        else if (act === "launch-sc") {
+          var sc = state.scenarios.find(function (x) { return x.id === t.getAttribute("data-id"); }); if (!sc) return;
+          var szL = state.session.teamSize || 1, grpFormatL = szL === 1 ? "Solo" : (szL === 2 ? "Binôme" : "Trinôme");
+          if (!isScenarioAllowedForSize(sc, szL)) { toast("Scénario prévu pour : " + getEffectiveAllowedFormats(sc).join(" / ")); }
+          var nm = { id: uid("mes"), format: state.session.courseType + " • " + grpFormatL, learners: state.session.learners.slice(0, szL), scenarioTitle: sc.title, scenarioContext: sc.context, scenarioEquipment: sc.equipment || "", scenarioVictimNotes: getVictimNotes(sc), scenarioWitnessNotes: getWitnessNotes(sc), scenarioRoleplay: getCombinedRoleplayDisplay(sc), targetMinutes: sc.targetMinutes || 0, learnerNotes: {}, selectedStepIds: getScenarioStepIds(sc), elapsedMs: 0, running: false, startedAt: null, observations: "", actions: "", positives: "", improvements: "", debrief: "" };
+          state.activeMesList.push(nm); state.selectedMesId = nm.id; state.activeTab = "conduite"; saveState(); render();
+        }
+        else if (act === "sel-mes") { state.selectedMesId = t.getAttribute("data-id"); saveState(); render(); }
+        else if (act === "open-mes-steps") { showMesStepsModal(t.getAttribute("data-id")); }
+        else if (act === "toggle-timer") { var m = state.activeMesList.find(function (x) { return x.id === t.getAttribute("data-id"); }); if (m) { if (m.running) { m.elapsedMs = elapsedMs(m); m.running = false; m.startedAt = null; } else { m.running = true; m.startedAt = Date.now(); } saveState(); render(); } }
+        else if (act === "reset-timer") { var m2 = state.activeMesList.find(function (x) { return x.id === t.getAttribute("data-id"); }); if (m2) { m2.elapsedMs = 0; m2.running = false; m2.startedAt = null; saveState(); render(); } }
+        else if (act === "stamp") {
+          var m3 = state.activeMesList.find(function (x) { return x.id === t.getAttribute("data-id"); });
+          if (m3) { var st = "[" + fmt(elapsedMs(m3)) + "] " + t.getAttribute("data-label"); m3.actions = (m3.actions ? m3.actions.trim() + "\n" : "") + st; saveState(); render(); toast("Top Chrono : " + st); }
+        }
+        else if (act === "copy-mes") {
+          var m4 = state.activeMesList.find(function (x) { return x.id === t.getAttribute("data-id"); });
+          if (m4 && navigator.clipboard) {
+            var indCopy = formatLearnerNotesText(m4.learners, m4.learnerNotes);
+            var ptsCopy = (Array.isArray(m4.learners) && m4.learners.length > 1)
+              ? ("Annotations individuelles :\n" + (indCopy || "-"))
+              : ("Points positifs : " + (m4.positives || "-") + "\nPoints à reprendre : " + (m4.improvements || "-"));
+            navigator.clipboard.writeText("BILAN MES CONDUITE DE FORMATION SECOURISME\nScénario : " + m4.scenarioTitle + "\nÉquipe : " + ((m4.learners || []).join(", ") || "N/C") + "\nDurée : " + fmt(elapsedMs(m4)) + "\nObservations : " + (m4.observations || "-") + "\nActions réalisées :\n" + (m4.actions || "-") + "\n" + ptsCopy);
+            toast("Bilan copié");
+          }
+        }
+        else if (act === "close-mes-recap") {
+          var mClose = state.activeMesList.find(function (x) { return x.id === t.getAttribute("data-id"); });
+          if (mClose) { if (mClose.running) { mClose.elapsedMs = elapsedMs(mClose); mClose.running = false; mClose.startedAt = null; saveState(); render(); } showMesRecapModal(mClose.id); }
+        }
+        else if (act === "confirm-archive-mes") {
+          var idx = state.activeMesList.findIndex(function (x) { return x.id === t.getAttribute("data-id"); });
+          if (idx !== -1) { var item = state.activeMesList[idx]; state.mesHistory.unshift({ id: item.id, format: item.format || "", scenarioTitle: item.scenarioTitle, scenarioContext: item.scenarioContext || "", learners: item.learners || [], learnerNotes: item.learnerNotes ? JSON.parse(JSON.stringify(item.learnerNotes)) : {}, duration: fmt(elapsedMs(item)), observations: item.observations || "", actions: item.actions || "", positives: item.positives || "", improvements: item.improvements || "", debrief: item.debrief || "", archivedAt: new Date().toLocaleDateString("fr-FR") }); state.activeMesList.splice(idx, 1); state.selectedMesId = state.activeMesList[0] ? state.activeMesList[0].id : null; closeModal(); saveState(); render(); toast("MES archivée"); }
+        }
+        else if (act === "confirm-delete-mes" || act === "del-mes") {
+          var delId = t.getAttribute("data-id");
+          if (act === "del-mes" && !window.confirm("Supprimer définitivement cette MES ?")) return;
+          state.activeMesList = state.activeMesList.filter(function (x) { return x.id !== delId; }); state.selectedMesId = state.activeMesList[0] ? state.activeMesList[0].id : null; closeModal(); saveState(); render(); toast("MES supprimée");
+        }
+        else if (act === "open-pdf-export-modal") { showPdfExportModal(); }
+        else if (act === "pdf-select-all") { var bAll = document.getElementById("pdf-mes-list"); if (bAll) bAll.querySelectorAll(".pdf-mes-chk").forEach(function (c) { c.checked = true; }); }
+        else if (act === "pdf-select-none") { var bNone = document.getElementById("pdf-mes-list"); if (bNone) bNone.querySelectorAll(".pdf-mes-chk").forEach(function (c) { c.checked = false; }); }
+        else if (act === "copy-hist") {
+          var h = state.mesHistory.find(function (x) { return x.id === t.getAttribute("data-id"); });
+          if (h && navigator.clipboard) { var indH = formatLearnerNotesText(h.learners, h.learnerNotes); var ptsH = (Array.isArray(h.learners) && h.learners.length > 1) ? ("Annotations individuelles :\n" + (indH || "-")) : ("Points positifs : " + (h.positives || "-") + "\nPoints à reprendre : " + (h.improvements || "-")); navigator.clipboard.writeText("BILAN MES — " + h.scenarioTitle + " (" + (h.duration || "00:00") + ")\nApprenant(s) : " + ((h.learners || []).join(", ") || "N/C") + "\nActions & Tops Chronos :\n" + (h.actions || "-") + "\nObservations : " + (h.observations || "-") + "\n" + ptsH); toast("Bilan copié"); }
+        }
+        else if (act === "del-hist") { state.mesHistory = state.mesHistory.filter(function (x) { return x.id !== t.getAttribute("data-id"); }); saveState(); render(); }
+        else if (act === "clear-hist") { if (window.confirm("Effacer tout l’historique des MES archivées ? Cette action est irréversible.")) { state.mesHistory = []; saveState(); render(); toast("Historique effacé"); } }
+        else if (act === "sc-tops-all") { var sAll = document.getElementById("sc-tops-list"); if (sAll) sAll.querySelectorAll(".sc-top-chk").forEach(function (c) { c.checked = true; }); }
+        else if (act === "sc-tops-none") { var sNone = document.getElementById("sc-tops-list"); if (sNone) sNone.querySelectorAll(".sc-top-chk").forEach(function (c) { c.checked = false; }); }
+        else if (act === "sc-add-inline-top") {
+          var inTop = document.getElementById("sc-inline-top-input"), listBox = document.getElementById("sc-tops-list");
+          if (inTop && inTop.value.trim() && listBox) { var newTopObj = { id: uid("ks"), label: inTop.value.trim() }; state.keySteps.push(newTopObj); saveState(); var lblEl = document.createElement("label"); lblEl.style.cssText = "display:flex;align-items:center;gap:8px;padding:6px 8px;margin:0;border-radius:7px;background:var(--bg-input);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:13px;"; lblEl.innerHTML = '<input type="checkbox" class="sc-top-chk" value="' + esc(newTopObj.id) + '" checked style="width:auto;margin:0;" /><span>' + esc(newTopObj.label) + '</span>'; listBox.appendChild(lblEl); inTop.value = ""; toast("Top ajouté"); }
+        }
+        else if (act === "open-rotate-mes") { showRotateMesModal(t.getAttribute("data-id")); }
+        else if (act === "edit-action-line") {
+          var mEd = state.activeMesList.find(function (x) { return x.id === t.getAttribute("data-id"); });
+          var lIdx = parseInt(t.getAttribute("data-idx"), 10);
+          if (mEd) {
+            var arrEd = (mEd.actions || "").split(/\r?\n/).filter(function (ln) { return ln.trim() !== ""; });
+            if (arrEd[lIdx] !== undefined) {
+              var updated = window.prompt("Modifier cette ligne horodatée :", arrEd[lIdx]);
+              if (updated !== null) {
+                if (updated.trim()) arrEd[lIdx] = updated.trim(); else arrEd.splice(lIdx, 1);
+                mEd.actions = arrEd.join("\n"); saveState(); render();
+              }
+            }
+          }
+        }
+        else if (act === "del-action-line") {
+          var mDel = state.activeMesList.find(function (x) { return x.id === t.getAttribute("data-id"); });
+          var dIdx = parseInt(t.getAttribute("data-idx"), 10);
+          if (mDel) {
+            var arrDel = (mDel.actions || "").split(/\r?\n/).filter(function (ln) { return ln.trim() !== ""; });
+            arrDel.splice(dIdx, 1);
+            mDel.actions = arrDel.join("\n"); saveState(); render(); toast("Top retiré");
+          }
+        }
+        else if (act === "param-filter-course") { state.paramFilterCourse = t.getAttribute("data-val") || "TOUS"; render(); }
+        else if (act === "dup-sc") {
+          var origSc = state.scenarios.find(function (x) { return x.id === t.getAttribute("data-id"); });
+          if (origSc) {
+            var copySc = Object.assign({}, origSc, {
+              id: uid("sc"),
+              title: origSc.title + " (copie)",
+              stepIds: Array.isArray(origSc.stepIds) ? origSc.stepIds.slice() : [],
+              allowedFormats: Array.isArray(origSc.allowedFormats) ? origSc.allowedFormats.slice() : []
+            });
+            state.scenarios.unshift(copySc); saveState(); render(); toast("Scénario dupliqué");
+          }
+        }
+        else if (act === "open-sc-modal") { showScenarioModal(t.getAttribute("data-id")); }
+        else if (act === "del-sc") { var scDelId = t.getAttribute("data-id"), scObj = state.scenarios.find(function (x) { return x.id === scDelId; }); if (scObj && window.confirm("Supprimer le scénario « " + scObj.title + " » ?")) { state.scenarios = state.scenarios.filter(function (x) { return x.id !== scDelId; }); saveState(); render(); toast("Scénario supprimé"); } }
+        else if (act === "open-top-modal") { showTopModal(t.getAttribute("data-id")); }
+        else if (act === "del-top") { var topDelId = t.getAttribute("data-id"), topObj = state.keySteps.find(function (x) { return x.id === topDelId; }); if (topObj && window.confirm("Supprimer le Top Chrono « " + topObj.label + " » ?")) { state.keySteps = state.keySteps.filter(function (x) { return x.id !== topDelId; }); saveState(); render(); toast("Top supprimé"); } }
+        else if (act === "move-top-up") { var idxU = parseInt(t.getAttribute("data-idx"), 10); if (idxU > 0) { var tmpU = state.keySteps[idxU - 1]; state.keySteps[idxU - 1] = state.keySteps[idxU]; state.keySteps[idxU] = tmpU; saveState(); render(); } }
+        else if (act === "move-top-down") { var idxD = parseInt(t.getAttribute("data-idx"), 10); if (idxD < state.keySteps.length - 1) { var tmpD = state.keySteps[idxD + 1]; state.keySteps[idxD + 1] = state.keySteps[idxD]; state.keySteps[idxD] = tmpD; saveState(); render(); } }
+        else if (act === "export-json") { var b = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "sauvegarde-conduite-secourisme.json"; a.click(); }
+        else if (act === "reset-defaults") { if (window.confirm("Restaurer les exemples initiaux ?")) { var def = defaultState(); state.scenarios = def.scenarios; state.keySteps = def.keySteps; saveState(); render(); toast("Restauré"); } }
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+      setupManifest();
+      render();
+    })();
+  </script>
+</body>
+  </html>
